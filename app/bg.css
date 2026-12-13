@@ -1,0 +1,3 @@
+/* พื้นหลังลายกราฟฟิตี้ทุกหน้า: ปรับความเด่นที่ opacity (0 = ไม่เห็น, 1 = เต็ม) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:url("/bg.jpg") center/cover no-repeat;opacity:.2}

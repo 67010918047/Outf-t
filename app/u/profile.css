@@ -1,0 +1,12 @@
+.pf{display:flex;flex-wrap:wrap;gap:32px;align-items:center;padding:24px 0}
+.avatar{width:150px;height:150px;border-radius:50%;object-fit:cover;background:#1c1c1c;display:grid;place-items:center;font-size:56px;font-weight:700;color:#c8f060}
+.avatar-edit{position:relative;display:block;cursor:pointer}
+.avatar-edit span{position:absolute;inset:auto 0 0;text-align:center;font-size:12px;padding:4px;border-radius:0 0 99px 99px;background:#000a}
+.pf h1{font-size:26px;font-weight:600}
+.stats{display:flex;gap:28px;margin:14px 0}.stats b{font-size:18px;margin-right:6px}
+.pf button.following{background:#262626;color:#f4f4ef}
+.pf-grid{border-top:1px solid #262626;padding-top:20px}
+.bio{max-width:420px;margin:0 0 12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;white-space:pre-wrap;font-size:14px}
+.bio-empty{color:#777}.bio textarea{width:100%;resize:vertical}.bio small{color:#888}
+.pf-actions{display:flex;gap:10px;align-items:center}
+.btn-msg{background:#262626;border-radius:99px;padding:8px 18px}

@@ -1,0 +1,5 @@
+.side-links a{position:relative}
+.side-badge{margin-left:auto;min-width:20px;padding:0 6px;border-radius:99px;background:#ff4d5e;color:#fff;font-size:11px;line-height:20px;text-align:center}
+.typing{padding:2px 18px 8px;font-size:13px;color:#aaa}
+.typing i{font-style:normal;animation:blink 1.2s infinite}.typing i:nth-of-type(2){animation-delay:.2s}.typing i:nth-of-type(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.2}30%{opacity:1}}

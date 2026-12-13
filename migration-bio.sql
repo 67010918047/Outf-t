@@ -1,0 +1,2 @@
+USE outfit_web;
+ALTER TABLE users ADD COLUMN bio VARCHAR(150) NULL;

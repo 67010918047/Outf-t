@@ -1,0 +1,12 @@
+.content header{align-items:center;gap:20px}
+.bell{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#1b1b1b}
+.bell b{position:absolute;top:-4px;right:-4px;min-width:20px;padding:0 5px;border-radius:99px;background:#ff4d5e;color:#fff;font-size:11px;line-height:20px;text-align:center}
+.side-logout{display:flex;align-items:center;gap:14px;width:100%;padding:11px 12px;border-radius:14px;font-size:14px;background:transparent;color:#aaa;text-align:left}
+.side-logout:hover{background:#1c1c1c;color:#f4f4ef}
+.notifs{max-width:640px;margin:16px auto;display:flex;flex-direction:column;gap:8px}
+.notifs h2{font-size:24px;font-weight:700;margin-bottom:8px}
+.notif{display:flex;align-items:center;gap:14px;padding:12px;border-radius:14px;background:#141414}
+.notif.new{background:#1d2412;border:1px solid #c8f06055}
+.notif p{flex:1;font-size:14px}.notif small{display:block;color:#888;font-size:12px}
+.notif-av{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#1c1c1c;display:grid;place-items:center;color:#c8f060;font-weight:700;flex:none}
+.notif-thumb{width:52px;height:52px;border-radius:10px;object-fit:cover}

@@ -1,69 +1,57 @@
-import Image from "next/image";
+import Link from "next/link";
+import { CATS, rows } from "@/lib/db";
+import "./home.css";
 
-export default function Home() {
+export default async function Feed({ searchParams }: { searchParams: Promise<{ cat?: string; q?: string }> }) {
+  const { cat = "", q: rawQ = "" } = await searchParams;
+  const q = rawQ.trim().slice(0, 50);
+  const valid = CATS.includes(cat);
+  const where: string[] = [];
+  const params: string[] = [];
+  if (valid) { where.push("p.category = ?"); params.push(cat); }
+  if (q) {
+    const like = `%${q.replace(/[\\%_]/g, (c) => "\\" + c)}%`;
+    where.push("(u.username LIKE ? OR p.caption LIKE ? OR p.category LIKE ?)");
+    params.push(like, like, like);
+  }
+  const posts = await rows(
+    `SELECT p.id, p.image, p.category, u.username FROM posts p JOIN users u ON u.id = p.user_id
+     ${where.length ? "WHERE " + where.join(" AND ") : ""} ORDER BY p.id DESC LIMIT 60`,
+    params,
+  );
+  const href = (c: string) => {
+    const sp = new URLSearchParams();
+    if (c) sp.set("cat", c);
+    if (q) sp.set("q", q);
+    const s = sp.toString();
+    return s ? `/?${s}` : "/";
+  };
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      <form className="home-search" action="/" role="search">
+        {valid && <input type="hidden" name="cat" value={cat} />}
+        <input type="search" name="q" defaultValue={q} maxLength={50} placeholder="ค้นหาชื่อผู้ใช้ สไตล์ หรือคำบรรยาย" aria-label="ค้นหา" />
+        <button>ค้นหา</button>
+      </form>
+      <nav>
+        <Link href={href("")} aria-current={!valid ? "page" : undefined}>All</Link>
+        {CATS.map((c) => <Link key={c} href={href(c)} aria-current={c === cat ? "page" : undefined}>{c}</Link>)}
+      </nav>
+      {q && (
+        <p className="home-note">
+          พบ {posts.length} โพสต์สำหรับ “{q}”
+          <Link href={valid ? `/?cat=${cat}` : "/"}>ล้างการค้นหา</Link>
+        </p>
+      )}
+      <div className="feed">
+        {posts.map((p) => (
+          <Link key={p.id} href={`/post/${p.id}`}>
+            <img src={`/img/${p.image}`} alt={`ลุค ${p.category}`} loading="lazy" />
+            {p.username}
+          </Link>
+        ))}
+      </div>
+      {!posts.length && <p>{q ? "ไม่พบโพสต์ที่ตรงกับคำค้นหา" : "ยังไม่มีโพสต์ เป็นคนแรกที่โพสต์ลุคได้เลย"}</p>}
+    </>
   );
 }

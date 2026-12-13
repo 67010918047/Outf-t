@@ -1,0 +1,16 @@
+.post-layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;max-width:1040px;margin:16px auto;align-items:start}
+.post-layout>img{border-radius:16px}
+.post-side{display:flex;flex-direction:column;gap:14px;background:#141414;border-radius:16px;padding:18px;position:sticky;top:12px}
+.post-author{display:flex;align-items:center;gap:12px;font-weight:600}
+.post-author .notif-av{width:40px;height:40px}
+.post-actions{display:flex;gap:10px;align-items:center}
+.post-actions button.liked{background:#c8f060;color:#111}
+.post-actions button.ghost,.cm button.ghost{background:#262626;color:#f4f4ef}
+.post-actions button.ghost:not(.liked){background:#262626;color:#f4f4ef}
+.cm-list{display:flex;flex-direction:column;gap:12px;max-height:340px;overflow-y:auto}
+.cm{display:flex;gap:10px;font-size:14px}.cm p{flex:1;word-break:break-word}.cm small{color:#888;display:block}
+.cm .notif-av{width:32px;height:32px;font-size:13px}
+.cm button{padding:2px 10px;font-size:12px}
+.cm-form{display:flex;gap:8px}.cm-form input{flex:1;min-width:0}
+@media (max-width:900px){.post-layout{grid-template-columns:1fr}.post-side{position:static}}
+.report-link{margin-left:auto;color:#999;font-size:13px}
