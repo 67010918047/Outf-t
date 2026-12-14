@@ -1,7 +1,7 @@
 type Fn = (data: string) => void;
 // เก็บไว้ที่ globalThis เพื่อให้ Server Action กับ route stream ใช้ตัวเดียวกัน
 const g = globalThis as unknown as { subs?: Map<number, Set<Fn>> };
-const subs = (g.subs ??= new Map());
+const subs = (g.subs ??= new Map<number, Set<Fn>>());
 
 export function subscribe(userId: number, fn: Fn) {
   if (!subs.has(userId)) subs.set(userId, new Set());
