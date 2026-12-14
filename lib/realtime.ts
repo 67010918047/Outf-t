@@ -12,5 +12,5 @@ export function subscribe(userId: number, fn: Fn) {
   };
 }
 export function publish(userId: number, data: unknown) {
-  subs.get(userId)?.forEach((fn) => fn(JSON.stringify(data)));
+  subs.get(userId)?.forEach((fn: Fn) => fn(JSON.stringify(data)));
 }
