@@ -12,10 +12,10 @@ const pool = (g.pool ??= mysql.createPool({
   ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: true } : undefined,
 }));
 
-export async function rows(sql: string, p: (string | number)[] = []) {
+export async function rows(sql: string, p: (string | number | null)[] = []) {
   return (await pool.execute<RowDataPacket[]>(sql, p))[0];
 }
-export async function run(sql: string, p: (string | number)[] = []) {
+export async function run(sql: string, p: (string | number | null)[] = []) {
   return (await pool.execute<ResultSetHeader>(sql, p))[0];
 }
 export const CATS = ["Y2K", "Streetwear", "Vintage", "Minimal", "Grunge", "Casual", "Bohemian", "Athleisure", "Preppy", "Avant Garde"];
