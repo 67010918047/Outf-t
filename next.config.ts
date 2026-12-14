@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
-    serverActions: { bodySizeLimit: "6mb" },
+    serverActions: { bodySizeLimit: "4mb" }, // Vercel จำกัดขนาดคำขอที่ 4.5MB
   },
   turbopack: {
     rules: {

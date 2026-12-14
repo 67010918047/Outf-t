@@ -40,7 +40,7 @@ export default async function UserPage({ params, searchParams }: {
             <span><b>{u.following}</b>กำลังติดตาม</span>
           </div>
           {own ? <BioEditor bio={u.bio ?? ""} action={updateBio} /> : u.bio && <p className="bio">{u.bio}</p>}
-          {error && <p className="error">ใช้รูป JPG หรือ PNG ไม่เกิน 5MB</p>}
+          {error && <p className="error">ใช้รูป JPG หรือ PNG ไม่เกิน 4MB</p>}
           {!own && (
             <div className="pf-actions">
             <form action={toggleFollow}>

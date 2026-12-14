@@ -30,11 +30,11 @@ export async function currentUser() {
   const token = (await cookies()).get("sid")?.value;
   if (!token) return null;
   const [u] = await rows(
-    `SELECT u.id, u.username, u.email, u.email_verified_at, u.is_admin FROM sessions s JOIN users u ON u.id = s.user_id
+    `SELECT u.id, u.username, u.avatar, u.email, u.email_verified_at, u.is_admin FROM sessions s JOIN users u ON u.id = s.user_id
      WHERE s.token_hash = ? AND s.expires_at > NOW()`,
     [sha(token)],
   );
   return u
-    ? { id: u.id as number, username: u.username as string, email: (u.email as string | null) ?? null, verified: !!u.email_verified_at, isAdmin: !!u.is_admin }
+    ? { id: u.id as number, username: u.username as string, avatar: (u.avatar as string | null) ?? null, email: (u.email as string | null) ?? null, verified: !!u.email_verified_at, isAdmin: !!u.is_admin }
     : null;
 }

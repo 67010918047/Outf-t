@@ -4,7 +4,8 @@ import path from "node:path";
 import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/auth";
 import { rows, run } from "@/lib/db";
-import { REASONS } from "@/lib/reports";
+import { deleteImage } from "@/lib/storage";
+import { isAdmin, REASONS } from "@/lib/reports";
 
 export async function reportPost(f: FormData) {
   const me = await currentUser();
@@ -22,7 +23,7 @@ export async function reportPost(f: FormData) {
 
 async function needAdmin() {
   const me = await currentUser();
-  if (!me?.isAdmin) redirect("/");
+  if (!me || !(await isAdmin(me.id))) redirect("/");
 }
 
 export async function removeReportedPost(f: FormData) {
@@ -31,7 +32,7 @@ export async function removeReportedPost(f: FormData) {
   const [p] = await rows("SELECT image FROM posts WHERE id = ?", [id]);
   if (p) {
     await run("DELETE FROM posts WHERE id = ?", [id]); // รายงานของโพสต์นี้ถูกลบตามไปด้วย
-    await unlink(path.join(process.cwd(), "uploads", p.image)).catch(() => {});
+    await deleteImage(p.image);
   }
   redirect("/admin/reports");
 }

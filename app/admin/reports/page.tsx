@@ -2,12 +2,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { currentUser } from "@/lib/auth";
 import { rows } from "@/lib/db";
-import { REASONS } from "@/lib/reports";
+import { isAdmin, REASONS } from "@/lib/reports";
+import "../../report/report.css";
 import { dismissReports, removeReportedPost } from "../../report-actions";
 
 export default async function AdminReports() {
   const me = await currentUser();
-  if (!me?.isAdmin) notFound();
+  if (!me || !(await isAdmin(me.id))) notFound();
   const list = await rows(
     `SELECT p.id, p.image, p.caption, u.username, COUNT(*) AS n, GROUP_CONCAT(DISTINCT r.reason) AS reasons
      FROM reports r JOIN posts p ON p.id = r.post_id JOIN users u ON u.id = p.user_id

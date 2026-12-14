@@ -1,0 +1,48 @@
+/* สลับสลับป้ายตามโหมด */
+.when-light{display:none}
+html[data-theme="light"] .when-light{display:inline-flex}
+html[data-theme="light"] .when-dark{display:none}
+.side-logout .when-dark,.side-logout .when-light{align-items:center}
+
+/* ===== โหมดสว่าง (หน้าเข้าสู่ระบบ/สมัครยังคงเป็นโหมดมืดตามดีไซน์) ===== */
+html[data-theme="light"] body{background:#f4f4ef;color:#141414}
+html[data-theme="light"] body::before{display:none}
+html[data-theme="light"] .side{background:#fff;border-right-color:#e2e2dc}
+html[data-theme="light"] .side-links a{color:#222}
+html[data-theme="light"] .side-links a:hover{background:#efefe9}
+html[data-theme="light"] .side-links a[aria-current]{color:#111;background:#c8f060}
+html[data-theme="light"] .side-links a:not([aria-current]):hover{color:#4d7a0a}
+html[data-theme="light"] .side>a:first-child{background:#111;border-radius:14px;padding:8px 10px;display:inline-block;align-self:flex-start}
+html[data-theme="light"] .side-promo{background:#efefe9}
+html[data-theme="light"] .side-promo em{color:#4d7a0a}
+html[data-theme="light"] .side-logout{color:#555}
+html[data-theme="light"] .side-logout:hover{background:#efefe9;color:#111}
+
+html[data-theme="light"] nav a{background:#e8e8e2;color:#222}
+html[data-theme="light"] nav a[aria-current]{background:#c8f060;color:#111}
+html[data-theme="light"] nav a:not([aria-current]):hover{background:#dcdcd4;color:#222}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{background:#fff;color:#111;border:1px solid #d6d6ce}
+html[data-theme="light"] .home-search input{background:#fff}
+html[data-theme="light"] .home-note,html[data-theme="light"] .typing{color:#666}
+html[data-theme="light"] .home-note a,html[data-theme="light"] .ok{color:#4d7a0a}
+html[data-theme="light"] .error{color:#d32f2f}
+html[data-theme="light"] .feed a:hover{color:#4d7a0a}
+html[data-theme="light"] .bell{background:#e8e8e2}
+html[data-theme="light"] .bell:hover{background:#dcdcd4}
+
+html[data-theme="light"] .avatar,html[data-theme="light"] .notif-av{background:#e8e8e2;color:#4d7a0a}
+html[data-theme="light"] .pf-grid{border-top-color:#ddd}
+html[data-theme="light"] .btn-msg,html[data-theme="light"] .pf button.following,
+html[data-theme="light"] button.ghost,html[data-theme="light"] .post-actions button.ghost:not(.liked){background:#e8e8e2;color:#111}
+html[data-theme="light"] .post-side,html[data-theme="light"] .admin-card,html[data-theme="light"] .notif{background:#fff}
+html[data-theme="light"] .notif.new{background:#f0f8dc;border-color:#9cc84a}
+html[data-theme="light"] .notif:hover{background:#f7f7f2}
+html[data-theme="light"] .notif small,html[data-theme="light"] .cm small,html[data-theme="light"] .report-link{color:#777}
+html[data-theme="light"] .dm,html[data-theme="light"] .dm-list,html[data-theme="light"] .dm-head,html[data-theme="light"] .dm-form{border-color:#ddd}
+html[data-theme="light"] .dm-item:hover{background:#f0f0ea}
+html[data-theme="light"] .dm-item small{color:#666}
+html[data-theme="light"] .dm-item.unread small{color:#111}
+html[data-theme="light"] .dm-empty{color:#777}
+html[data-theme="light"] .bubble{background:#e8e8e2;color:#111}
+html[data-theme="light"] .bubble.me{background:#c8f060}
+html[data-theme="light"] .verify-banner{background:#fff6d6;border-color:#e0c75a;color:#6b5a1f}

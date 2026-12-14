@@ -1,4 +1,5 @@
 import { login } from "../actions";
+import "../auth-bg.css";
 import Link from "next/link";
 
 const ERRORS: Record<string, string> = {

@@ -1,4 +1,5 @@
 import { register } from "../actions";
+import "../auth-bg.css";
 import Link from "next/link";
 
 const ERRORS: Record<string, string> = {
@@ -46,8 +47,8 @@ export default async function RegisterPage({
           <label htmlFor="register-username">ชื่อผู้ใช้</label>
           <input id="register-username" name="username" placeholder="ตั้งชื่อผู้ใช้ 3–30 ตัวอักษร" autoComplete="username" minLength={3} maxLength={30} pattern="[A-Za-z0-9_.]+" required />
           <small>ใช้ภาษาอังกฤษ ตัวเลข เครื่องหมาย _ หรือ . ได้</small>
-          <label htmlFor="register-email">อีเมล</label>
-          <input id="register-email" name="email" type="email" placeholder="ใช้สำหรับยืนยันตัวตนและกู้รหัสผ่าน" autoComplete="email" maxLength={190} required />
+          <label htmlFor="register-email">อีเมล (ไม่บังคับ)</label>
+          <input id="register-email" name="email" type="email" placeholder="ใช้กู้รหัสผ่านภายหลัง ไม่ใส่ก็ได้" autoComplete="email" maxLength={190} />
           <label htmlFor="register-password">รหัสผ่าน</label>
           <input id="register-password" name="password" type="password" placeholder="ตั้งรหัสผ่านอย่างน้อย 8 ตัว" autoComplete="new-password" minLength={8} maxLength={100} required />
           <button type="submit">สร้างบัญชี outf!t <span>↗</span></button>

@@ -3,10 +3,13 @@ import mysql, { Pool, ResultSetHeader, RowDataPacket } from "mysql2/promise";
 const g = globalThis as unknown as { pool?: Pool };
 const pool = (g.pool ??= mysql.createPool({
   host: process.env.DB_HOST ?? "127.0.0.1",
+  port: Number(process.env.DB_PORT ?? 3306),
   user: process.env.DB_USER ?? "root",
   password: process.env.DB_PASS ?? "",
   database: process.env.DB_NAME ?? "outfit_web",
   charset: "utf8mb4",
+  connectionLimit: Number(process.env.DB_POOL ?? 5),
+  ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: true } : undefined,
 }));
 
 export async function rows(sql: string, p: (string | number)[] = []) {
@@ -15,4 +18,4 @@ export async function rows(sql: string, p: (string | number)[] = []) {
 export async function run(sql: string, p: (string | number)[] = []) {
   return (await pool.execute<ResultSetHeader>(sql, p))[0];
 }
-export const CATS = ["Y2K", "Streetwear", "Vintage", "Minimal", "Grunge", "Casual"];
+export const CATS = ["Y2K", "Streetwear", "Vintage", "Minimal", "Grunge", "Casual", "Bohemian", "Athleisure", "Preppy", "Avant Garde"];

@@ -4,6 +4,7 @@ import { mkdir, unlink } from "node:fs/promises";
 import path from "node:path";
 import { redirect } from "next/navigation";
 import sharp from "sharp";
+import { deleteImage, saveImage } from "@/lib/storage";
 import { currentUser } from "@/lib/auth";
 import { rows, run } from "@/lib/db";
 
@@ -14,18 +15,18 @@ export async function changeAvatar(f: FormData) {
   if (!user) redirect("/login");
   const file = f.get("avatar");
   const back = `/u/${user.username}`;
-  if (!(file instanceof File) || !file.size || file.size > 5_000_000) redirect(`${back}?error=avatar`);
+  if (!(file instanceof File) || !file.size || file.size > 4_000_000) redirect(`${back}?error=avatar`);
   const name = `${randomBytes(16).toString("hex")}.jpg`;
   await mkdir(dir, { recursive: true });
   try {
     await sharp(Buffer.from(await file.arrayBuffer()), { limitInputPixels: 25_000_000 })
-      .rotate().resize(320, 320, { fit: "cover" }).jpeg({ quality: 85 }).toFile(path.join(dir, name));
+      .rotate().resize(320, 320, { fit: "cover" }).jpeg({ quality: 85 }).toBuffer().then((b) => saveImage(name, b));
   } catch {
     redirect(`${back}?error=avatar`);
   }
   const [old] = await rows("SELECT avatar FROM users WHERE id = ?", [user.id]);
   await run("UPDATE users SET avatar = ? WHERE id = ?", [name, user.id]);
-  if (old?.avatar) await unlink(path.join(dir, old.avatar)).catch(() => {});
+  if (old?.avatar) await deleteImage(old.avatar);
   redirect(back);
 }
 

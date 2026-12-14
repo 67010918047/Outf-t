@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 860" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bg" cx="70%" cy="35%" r="95%">
+      <stop offset="0" stop-color="#5a2a3a"/><stop offset=".35" stop-color="#2e1a21"/><stop offset=".75" stop-color="#150f12"/><stop offset="1" stop-color="#0b0b0b"/>
+    </radialGradient>
+    <filter id="r" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="16"/>
+    </filter>
+    <pattern id="chk" width="48" height="48" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#f0dde3"/><rect x="24" y="24" width="24" height="24" fill="#f0dde3"/>
+      <rect x="24" width="24" height="24" fill="#2a1a20"/><rect y="24" width="24" height="24" fill="#2a1a20"/>
+    </pattern>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.6" fill="#d7a0b1"/></pattern>
+    <path id="sp" d="M0-22Q0 0 22 0Q0 0 0 22Q0 0-22 0Q0 0 0-22Z" fill="#f3dce3"/>
+  </defs>
+  <rect width="720" height="860" fill="url(#bg)"/>
+  <rect x="0" y="380" width="280" height="220" fill="url(#dots)" opacity=".2"/>
+
+  <!-- checker: top-left & bottom-right -->
+  <g filter="url(#r)" transform="rotate(-9 0 0)">
+    <rect x="-60" y="22" width="440" height="10" fill="#f6ecef"/>
+    <rect x="-60" y="32" width="440" height="72" fill="url(#chk)" opacity=".9"/>
+  </g>
+  <g filter="url(#r)" transform="rotate(-9 720 860)">
+    <rect x="360" y="772" width="440" height="10" fill="#f6ecef"/>
+    <rect x="360" y="782" width="440" height="90" fill="url(#chk)" opacity=".9"/>
+  </g>
+
+  <!-- brush strokes -->
+  <g filter="url(#r)">
+    <path d="M330-20L760-20L760 200L540 150L400 215L350 120Z" fill="#d7a0b1" opacity=".9"/>
+    <path d="M430-20L760-20L760 90L600 70Z" fill="#f3dce3" opacity=".55"/>
+    <path d="M-20 790L470 705L520 748L-20 870Z" fill="#d7a0b1" opacity=".85"/>
+    <path d="M-20 700L140 668L160 690L-20 730Z" fill="#8c4a5e" opacity=".9"/>
+    <path d="M-20 270L120 230L150 262L-20 330Z" fill="#8c4a5e" opacity=".7"/>
+  </g>
+  <!-- drips -->
+  <g fill="#d7a0b1" opacity=".9">
+    <rect x="470" y="180" width="9" height="70" rx="4.5"/><circle cx="474.5" cy="256" r="7"/>
+    <rect x="610" y="150" width="7" height="46" rx="3.5"/><circle cx="613.5" cy="200" r="5"/>
+    <rect x="60" y="800" width="8" height="40" rx="4"/><circle cx="64" cy="844" r="6"/>
+  </g>
+  <!-- splatter -->
+  <g fill="#d7a0b1" opacity=".8">
+    <circle cx="330" cy="250" r="5"/><circle cx="300" cy="280" r="3"/><circle cx="360" cy="290" r="4"/><circle cx="690" cy="260" r="6"/>
+    <circle cx="200" cy="640" r="4"/><circle cx="240" cy="620" r="3"/><circle cx="540" cy="680" r="5"/><circle cx="590" cy="700" r="3"/>
+  </g>
+  <!-- X mark -->
+  <g transform="translate(618 520)" filter="url(#r)" fill="#d7a0b1">
+    <rect x="-38" y="-7" width="76" height="14" rx="6" transform="rotate(40)"/><rect x="-38" y="-7" width="76" height="14" rx="6" transform="rotate(-40)"/>
+  </g>
+  <!-- crown doodle -->
+  <g transform="translate(70 130) rotate(-8)" fill="none" stroke="#d7a0b1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 40L10 0L28 22L46-6L64 22L82 0L92 40Z"/><path d="M-4 52Q46 60 98 50"/>
+  </g>
+  <!-- sparkles -->
+  <use href="#sp" transform="translate(610 300) scale(1.5)"/>
+  <use href="#sp" transform="translate(90 450) scale(.9)"/>
+  <use href="#sp" transform="translate(655 640) scale(1)"/>
+  <use href="#sp" transform="translate(300 110) scale(.7)"/>
+  <use href="#sp" transform="translate(250 560) scale(.55)"/>
+</svg>

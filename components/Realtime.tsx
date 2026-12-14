@@ -2,11 +2,14 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
-// เชื่อมต่อ SSE ตลอดที่ล็อกอินอยู่ เพื่ออัปเดตเลขแจ้งเตือนและห้องแชตทันที
+// NEXT_PUBLIC_REALTIME=poll (ใช้บน Vercel): ไม่ใช้ SSE แต่รีเฟรชข้อมูลเป็นระยะ
+const POLL = process.env.NEXT_PUBLIC_REALTIME === "poll";
+
 export default function Realtime() {
   const router = useRouter();
   const path = usePathname();
   useEffect(() => {
+    if (POLL) return;
     const es = new EventSource("/api/messages/stream");
     es.addEventListener("message", (e) => {
       let d: { type?: string; from?: string } | undefined;
@@ -17,8 +20,10 @@ export default function Realtime() {
     return () => es.close();
   }, [router]);
   useEffect(() => {
-    if (!path.startsWith("/messages")) return;
-    const t = setInterval(() => { if (!document.hidden) router.refresh(); }, 30000);
+    const inChat = path.startsWith("/messages");
+    if (!POLL && !inChat) return;
+    const ms = POLL ? (inChat ? 8000 : 30000) : 30000;
+    const t = setInterval(() => { if (!document.hidden) router.refresh(); }, ms);
     return () => clearInterval(t);
   }, [path, router]);
   return null;

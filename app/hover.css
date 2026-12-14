@@ -1,0 +1,56 @@
+/* ลูกเล่นเมื่อเอาเมาส์ไปโดน: ทำงานเฉพาะอุปกรณ์ที่มีเมาส์ (ถ้าผู้ใช้ตั้งค่าลดการเคลื่อนไหวในระบบ จะปิดเฉพาะกระดิ่งสั่น) */
+@media (any-hover: hover) {
+  /* การ์ดโพสต์ในฟีดและโปรไฟล์ */
+  .feed a img{transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+  .feed a{transition:color .2s}
+  .feed a:hover img{transform:translateY(-6px) rotate(-.5deg) scale(1.02);box-shadow:0 14px 32px #c8f06040,0 0 0 2px #c8f060;filter:brightness(1.08) saturate(1.1)}
+  .feed a:hover{color:#c8f060}
+
+  /* เมนูด้านซ้าย */
+  .side-links a{transition:background .2s,transform .2s,color .2s}
+  .side-links a svg{transition:transform .25s ease}
+  .side-links a:not([aria-current]):hover{transform:translateX(6px);color:#c8f060}
+  .side-links a:hover svg{transform:scale(1.2) rotate(-8deg)}
+  .side-logout{transition:background .2s,color .2s,transform .2s}.side-logout:hover{transform:translateX(6px)}
+  .side-promo{transition:transform .25s,box-shadow .25s}
+  .side-promo:hover{transform:translateY(-3px);box-shadow:0 8px 24px #c8f06033}
+  .side>a:first-child img{transition:transform .3s ease}
+  .side>a:first-child:hover img{transform:rotate(-3deg) scale(1.06)}
+
+  /* ปุ่ม (ยกเว้นปุ่มในหน้าเข้าสู่ระบบ/สมัครที่มีสไตล์ของตัวเอง) */
+  .content button:not(.auth-form button),.side button{transition:transform .18s ease,box-shadow .18s ease,background .18s}
+  .content button:not(.auth-form button):hover{transform:translateY(-2px);box-shadow:0 6px 18px #c8f06040}
+  .content button:not(.auth-form button):active{transform:scale(.96);box-shadow:none}
+
+  /* ปุ่มหมวดหมู่ */
+  nav a{transition:transform .18s ease,background .18s,color .18s}
+  nav a:not([aria-current]):hover{transform:translateY(-3px);background:#2a2a2a;color:#c8f060}
+
+  /* กระดิ่งแจ้งเตือน */
+  .bell{transition:background .2s,transform .2s}
+  .bell:hover{background:#2a2a2a}
+  .bell:hover svg{animation:wiggle .6s ease}
+  .bell b{transition:transform .2s}.bell:hover b{transform:scale(1.15)}
+
+  /* รูปโปรไฟล์ */
+  .avatar,.notif-av{transition:transform .25s ease,box-shadow .25s ease}
+  .avatar:hover{transform:scale(1.05);box-shadow:0 0 0 4px #c8f060}
+  .post-author:hover .notif-av,.dm-head:hover .notif-av{transform:scale(1.12);box-shadow:0 0 0 2px #c8f060}
+
+  /* รายการแจ้งเตือน ข้อความ ความคิดเห็น */
+  .notif,.dm-item{transition:background .2s,transform .2s}
+  .notif:hover{background:#1c1c1c;transform:translateX(4px)}
+  .dm-item:hover{transform:translateX(4px)}
+  .notif-thumb{transition:transform .2s}.notif-thumb:hover{transform:scale(1.12) rotate(2deg)}
+  .bubble{transition:transform .15s}.bubble:hover{transform:scale(1.02)}
+
+  /* ช่องกรอกข้อมูล */
+  input,textarea,select{transition:box-shadow .2s,border-color .2s}
+  input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 2px #c8f06080}
+
+  /* ลิงก์ในเนื้อหา */
+  main p a,.post-author,.report-link{transition:color .2s}
+  main p a:hover,.report-link:hover{color:#c8f060}
+}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+@media (prefers-reduced-motion: reduce){.bell:hover svg{animation:none}}

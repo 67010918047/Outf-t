@@ -1,0 +1,6 @@
+.ok{color:#c8f060}
+.admin-list{display:flex;flex-direction:column;gap:12px;max-width:760px;margin:16px auto}
+.admin-card{display:flex;gap:16px;background:#141414;border-radius:14px;padding:14px;align-items:flex-start}
+.admin-card img{width:110px;border-radius:10px;flex:none}.admin-card div{flex:1}
+.admin-card .row{display:flex;gap:8px;margin-top:8px}
+.admin-card button.ghost,.box button.ghost{background:#262626;color:#f4f4ef}

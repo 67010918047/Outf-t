@@ -5,6 +5,8 @@ import path from "node:path";
 import { redirect } from "next/navigation";
 import sharp from "sharp";
 import { CATS, rows, run } from "@/lib/db";
+import { requireVerify } from "@/lib/flags";
+import { deleteImage, saveImage } from "@/lib/storage";
 import { sendVerification } from "@/lib/verify";
 import { checkPassword, currentUser, endSession, hashPassword, startSession } from "@/lib/auth";
 
@@ -18,13 +20,16 @@ async function needUser() {
 export async function register(f: FormData) {
   const name = text(f, "username"), email = text(f, "email").toLowerCase(), pw = String(f.get("password") ?? "");
   if (!/^[A-Za-z0-9_.]{3,30}$/.test(name) || pw.length < 8 || pw.length > 100) redirect("/register?error=input");
-  if (email.length > 190 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) redirect("/register?error=email");
+  // อีเมลไม่บังคับ: ถ้ากรอกต้องถูกรูปแบบและไม่ซ้ำ
+  if (email && (email.length > 190 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) redirect("/register?error=email");
   if ((await rows("SELECT 1 FROM users WHERE username = ?", [name])).length) redirect("/register?error=taken");
-  if ((await rows("SELECT 1 FROM users WHERE email = ?", [email])).length) redirect("/register?error=emailtaken");
-  const r = await run("INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)", [name, email, hashPassword(pw)]);
-  await sendVerification(r.insertId, email);
+  if (email && (await rows("SELECT 1 FROM users WHERE email = ?", [email])).length) redirect("/register?error=emailtaken");
+  const r = email
+    ? await run("INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)", [name, email, hashPassword(pw)])
+    : await run("INSERT INTO users (username, password_hash) VALUES (?, ?)", [name, hashPassword(pw)]);
+  if (email) await sendVerification(r.insertId, email);
   await startSession(r.insertId);
-  redirect("/account?sent=1");
+  redirect("/");
 }
 
 export async function login(f: FormData) {
@@ -47,16 +52,16 @@ export async function logout() {
 
 export async function createPost(f: FormData) {
   const user = await needUser();
-  if (!user.verified) redirect("/account?need=1");
+  if (requireVerify && !user.verified) redirect("/account?need=1");
   const file = f.get("image"), cat = text(f, "category");
-  if (!(file instanceof File) || !file.size || file.size > 5_000_000 || !CATS.includes(cat)) redirect("/upload?error=1");
+  if (!(file instanceof File) || !file.size || file.size > 4_000_000 || !CATS.includes(cat)) redirect("/upload?error=1");
   const name = `${randomBytes(16).toString("hex")}.jpg`;
   await mkdir(dir, { recursive: true });
   let ok = true;
   try {
     // บันทึกใหม่เป็น JPG: ตรวจว่าเป็นรูปจริง ย่อขนาด และตัดข้อมูล GPS ออก
     const img = sharp(Buffer.from(await file.arrayBuffer()), { limitInputPixels: 25_000_000 });
-    await img.rotate().resize({ width: 1200, withoutEnlargement: true }).jpeg({ quality: 85 }).toFile(path.join(dir, name));
+    await img.rotate().resize({ width: 1200, withoutEnlargement: true }).jpeg({ quality: 85 }).toBuffer().then((b) => saveImage(name, b));
   } catch {
     ok = false;
   }
@@ -77,7 +82,7 @@ export async function deletePost(f: FormData) {
   const [p] = await rows("SELECT image FROM posts WHERE id = ? AND user_id = ?", [id, user.id]);
   if (p) {
     await run("DELETE FROM posts WHERE id = ?", [id]);
-    await unlink(path.join(dir, p.image)).catch(() => {});
+    await deleteImage(p.image);
   }
   redirect("/");
 }

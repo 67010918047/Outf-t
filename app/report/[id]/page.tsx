@@ -4,6 +4,7 @@ import { currentUser } from "@/lib/auth";
 import { rows } from "@/lib/db";
 import { REASONS } from "@/lib/reports";
 import { reportPost } from "../../report-actions";
+import "../report.css";
 
 export default async function Report({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ done?: string }> }) {
   const me = await currentUser();
