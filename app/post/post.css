@@ -14,3 +14,6 @@
 .cm-form{display:flex;gap:8px}.cm-form input{flex:1;min-width:0}
 @media (max-width:900px){.post-layout{grid-template-columns:1fr}.post-side{position:static}}
 .report-link{margin-left:auto;color:#999;font-size:13px}
+.post-actions .save-btn{background:transparent;color:#f4f4ef;padding:6px;border-radius:10px;display:grid;place-items:center;box-shadow:none}
+.post-actions .save-btn:hover{background:#262626;box-shadow:none}
+.post-actions .save-btn.on{color:#c8f060}.post-actions .save-btn.on svg{fill:#c8f060}

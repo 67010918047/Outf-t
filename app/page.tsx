@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HomeBanner from "@/components/HomeBanner";
 import { CATS, rows } from "@/lib/db";
 import "./home.css";
 
@@ -33,6 +34,7 @@ export default async function Feed({ searchParams }: { searchParams: Promise<{ c
         <input type="search" name="q" defaultValue={q} maxLength={50} placeholder="ค้นหาชื่อผู้ใช้ สไตล์ หรือคำบรรยาย" aria-label="ค้นหา" />
         <button>ค้นหา</button>
       </form>
+      <HomeBanner />
       <nav>
         <Link href={href("")} aria-current={!valid ? "page" : undefined}>All</Link>
         {CATS.map((c) => <Link key={c} href={href(c)} aria-current={c === cat ? "page" : undefined}>{c}</Link>)}

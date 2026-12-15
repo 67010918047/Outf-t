@@ -1,0 +1,6 @@
+.wl-head{padding:12px 0 8px}.wl-head h1{font-size:28px;font-weight:700}.wl-head p{color:#999;font-size:14px}
+.wl-item{break-inside:avoid;margin-bottom:18px}
+.wl-item form{margin-top:-6px}
+.wl-item button.ghost{background:#262626;color:#f4f4ef;font-size:12px;padding:4px 14px}
+.wl-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:64px 0;color:#aaa;text-align:center}
+.wl-empty .post-cta{margin-top:12px}

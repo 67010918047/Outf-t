@@ -4,6 +4,7 @@ import { currentUser } from "@/lib/auth";
 import { rows } from "@/lib/db";
 import { deletePost, toggleLike } from "../../actions";
 import { addComment, deleteComment } from "../../comment-actions";
+import { toggleSave } from "../../save-actions";
 import "../post.css";
 
 const Avatar = ({ name, file }: { name: string; file: string | null }) =>
@@ -17,6 +18,7 @@ export default async function Post({ params }: { params: Promise<{ id: string }>
   if (!p) notFound();
   const user = await currentUser();
   const liked = user ? (await rows("SELECT 1 FROM likes WHERE user_id = ? AND post_id = ?", [user.id, id])).length > 0 : false;
+  const saved = user ? (await rows("SELECT 1 FROM saves WHERE user_id = ? AND post_id = ?", [user.id, id])).length > 0 : false;
   const comments = await rows(
     `SELECT c.id, c.user_id, c.body, c.created_at, u.username, u.avatar
      FROM comments c JOIN users u ON u.id = c.user_id WHERE c.post_id = ? ORDER BY c.id ASC LIMIT 100`, [id]);
@@ -31,6 +33,12 @@ export default async function Post({ params }: { params: Promise<{ id: string }>
           <form action={toggleLike}>
             <input type="hidden" name="id" value={id} />
             <button className={liked ? "liked" : "ghost"}>♥ {p.likes}</button>
+          </form>
+          <form action={toggleSave}>
+            <input type="hidden" name="id" value={id} />
+            <button className={`save-btn${saved ? " on" : ""}`} aria-label={saved ? "ยกเลิกการบันทึก" : "บันทึกโพสต์"} aria-pressed={saved} title={saved ? "บันทึกแล้ว" : "บันทึก"}>
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"><path d="M6 3h12v18l-6-4-6 4z" /></svg>
+            </button>
           </form>
           {user?.id === p.user_id && (
             <form action={deletePost}><input type="hidden" name="id" value={id} /><button className="ghost">ลบโพสต์</button></form>
