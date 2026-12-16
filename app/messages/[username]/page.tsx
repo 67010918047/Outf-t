@@ -25,10 +25,13 @@ export default async function Chat({ params }: { params: Promise<{ username: str
   await run("UPDATE messages SET read_at = NOW() WHERE receiver_id = ? AND sender_id = ? AND read_at IS NULL", [me.id, other.id]);
   return (
     <div className="dm-chat">
+      <div className="dm-top">
+      <Link href="/messages" className="dm-back" aria-label="กลับไปรายการแชต">←</Link>
       <Link href={`/u/${other.username}`} className="dm-head">
         {other.avatar ? <img className="notif-av" src={`/img/${other.avatar}`} alt="" /> : <span className="notif-av">{other.username[0].toUpperCase()}</span>}
         {other.username}
       </Link>
+      </div>
       <ChatScroll count={msgs.length}>
         {!msgs.length && <p className="dm-empty">เริ่มทักทาย {other.username} ได้เลย</p>}
         {msgs.map((m) => (

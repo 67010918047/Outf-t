@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 
 const ITEMS: [string, string, string][] = [
   ["Home", "/", "M3 11l9-8 9 8v10h-6v-6H9v6H3z"],
@@ -18,6 +19,11 @@ const ITEMS: [string, string, string][] = [
 
 export default function Sidebar({ loggedIn, logout, unreadMessages }: { loggedIn: boolean; logout: () => Promise<void>; unreadMessages: number }) {
   const path = usePathname();
+  // ปิดลิ้นชักเมนูบนมือถือเมื่อเปลี่ยนหน้า
+  useEffect(() => {
+    const t = document.getElementById("nav-toggle") as HTMLInputElement | null;
+    if (t) t.checked = false;
+  }, [path]);
   if (["/login", "/register", "/forgot", "/reset"].includes(path)) return null;
   return (
     <aside className="side">
