@@ -5,7 +5,6 @@ import { useEffect } from "react";
 
 const ITEMS: [string, string, string][] = [
   ["Home", "/", "M3 11l9-8 9 8v10h-6v-6H9v6H3z"],
-  ["Explore", "/explore", "M12 3a9 9 0 100 18 9 9 0 000-18zM9 15l2-6 6-2-2 6z"],
   ["Live", "/live", "M12 10a2 2 0 100 4 2 2 0 000-4M7 7a7 7 0 000 10M17 7a7 7 0 010 10"],
   ["Marketplace", "/marketplace", "M5 8h14l-1 12H6zM9 8a3 3 0 016 0"],
   ["My Wardrobe", "/wardrobe", "M12 6a2 2 0 10-2-2M12 8v2l9 6H3l9-6"],

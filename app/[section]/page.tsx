@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 
 const TITLES: Record<string, string> = {
-  explore: "Explore", live: "Live", marketplace: "Marketplace", wardrobe: "My Wardrobe",
+  live: "Live", marketplace: "Marketplace", wardrobe: "My Wardrobe",
   planner: "Outfit Planner", battle: "Outfit Battle", messages: "Messages", wishlist: "Wishlist", premium: "Premium",
 };
 
