@@ -1,6 +1,5 @@
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
-import { cache } from "react";
 import { rows, run } from "./db";
 
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
@@ -27,7 +26,7 @@ export async function endSession() {
 export async function endAllSessions(userId: number) {
   await run("DELETE FROM sessions WHERE user_id = ?", [userId]);
 }
-async function loadUser() {
+export async function currentUser() {
   const token = (await cookies()).get("sid")?.value;
   if (!token) return null;
   const [u] = await rows(
@@ -39,6 +38,3 @@ async function loadUser() {
     ? { id: u.id as number, username: u.username as string, avatar: (u.avatar as string | null) ?? null, email: (u.email as string | null) ?? null, verified: !!u.email_verified_at, isAdmin: !!u.is_admin }
     : null;
 }
-
-// ใน 1 คำขอ ถามฐานข้อมูลเรื่องผู้ใช้ครั้งเดียว (เมนูและหน้าเว็บเรียกซ้ำได้โดยไม่ต้องถามอีก)
-export const currentUser = cache(loadUser);
