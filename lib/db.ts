@@ -9,6 +9,8 @@ const pool = (g.pool ??= mysql.createPool({
   database: process.env.DB_NAME ?? "outfit_web",
   charset: "utf8mb4",
   connectionLimit: Number(process.env.DB_POOL ?? 5),
+  enableKeepAlive: true, // กันการเชื่อมต่อหลุดตอนไม่มีคนใช้ ซึ่งทำให้คำขอแรกช้า
+  keepAliveInitialDelay: 0,
   ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: true } : undefined,
 }));
 
