@@ -1,0 +1,12 @@
+.st{max-width:640px;margin:0 auto;padding:12px 0 40px;display:flex;flex-direction:column;gap:16px}
+.st h1{font-size:26px;font-weight:700}
+.st-card{display:flex;flex-direction:column;gap:10px;background:#141414d9;border:1px solid #2a2a2a;border-radius:20px;padding:20px}
+.st-card h2{font-size:16px;font-weight:600}
+.st-card label:not(.avatar-edit){font-size:13px;color:#aaa}
+.st-card input,.st-card textarea{width:100%}
+.st-card button{align-self:flex-start}
+.st-card button.ghost{background:#262626;color:#f4f4ef}
+.st-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.st-col{display:flex;flex-direction:column;gap:10px}
+.st-note{color:#888;font-size:13px}
+.st .avatar{width:110px;height:110px;font-size:42px}

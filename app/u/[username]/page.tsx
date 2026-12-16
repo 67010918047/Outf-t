@@ -40,7 +40,7 @@ export default async function UserPage({ params, searchParams }: {
             <span><b>{u.following}</b>กำลังติดตาม</span>
           </div>
           {own ? <BioEditor bio={u.bio ?? ""} action={updateBio} /> : u.bio && <p className="bio">{u.bio}</p>}
-          {error && <p className="error">ใช้รูป JPG หรือ PNG ไม่เกิน 4MB</p>}
+          {error && <p className="error">ใช้รูป JPG หรือ PNG ไม่เกิน 5MB</p>}
           {!own && (
             <div className="pf-actions">
             <form action={toggleFollow}>
@@ -50,12 +50,17 @@ export default async function UserPage({ params, searchParams }: {
             <Link className="btn-msg" href={`/messages/${u.username}`}>ส่งข้อความ</Link>
             </div>
           )}
-          {own && <Link href="/upload">โพสต์ลุคใหม่</Link>}
+          {own && (
+            <div className="pf-actions">
+              <Link className="btn-msg" href="/settings">แก้ไขโปรไฟล์</Link>
+              <Link href="/upload">โพสต์ลุคใหม่</Link>
+            </div>
+          )}
         </div>
       </section>
       <div className="feed pf-grid">
         {posts.map((p) => (
-          <Link key={p.id} href={`/post/${p.id}`}><img src={`/img/${p.image}`} alt={`ลุค ${p.category}`} loading="lazy" /></Link>
+          <Link key={p.id} href={`/post/${p.id}`}><img src={`/img/${p.image}?w=480`} alt={`ลุค ${p.category}`} loading="lazy" /></Link>
         ))}
       </div>
       {!posts.length && <p>ยังไม่มีโพสต์</p>}
