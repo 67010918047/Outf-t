@@ -7,7 +7,8 @@
    DB_HOST=${{MySQL.MYSQLHOST}}  DB_PORT=${{MySQL.MYSQLPORT}}  DB_USER=${{MySQL.MYSQLUSER}}
    DB_PASS=${{MySQL.MYSQLPASSWORD}}  DB_NAME=${{MySQL.MYSQLDATABASE}}
    COOKIE_SECURE=true  APP_URL=https://โดเมนของคุณ  SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS / MAIL_FROM
-5. บริการเว็บ > Settings > Volumes > Add Volume ตั้ง Mount Path เป็น /app/uploads (เก็บรูปถาวร)
-6. Settings > Networking > Generate Domain
-7. เอา schema-production.sql ไปรันกับ MySQL (ต่อด้วย DBeaver/HeidiSQL ผ่านค่า Public Network ของ MySQL ใน Railway)
-8. สมัครสมาชิกในเว็บ แล้วรัน: UPDATE users SET is_admin = 1 WHERE username = 'ชื่อคุณ';
+5. บริการเว็บ > Settings > Volumes > Add Volume ตั้ง Mount Path เป็น `/app/uploads` (สำคัญมาก: เก็บรูปถาวร)
+6. บริการเว็บ > Variables เพิ่ม `UPLOAD_DIR=/app/uploads` แล้ว Redeploy เพื่อให้ระบบอ่าน/เขียนรูปใน Volume เดียวกัน
+7. Settings > Networking > Generate Domain
+8. เอา schema-production.sql ไปรันกับ MySQL (ต่อด้วย DBeaver/HeidiSQL ผ่านค่า Public Network ของ MySQL ใน Railway)
+9. สมัครสมาชิกในเว็บ แล้วรัน: UPDATE users SET is_admin = 1 WHERE username = 'ชื่อคุณ';

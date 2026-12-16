@@ -1,7 +1,5 @@
 "use server";
 import { randomBytes } from "node:crypto";
-import { mkdir, unlink } from "node:fs/promises";
-import path from "node:path";
 import { redirect } from "next/navigation";
 import sharp from "sharp";
 import { CATS, rows, run } from "@/lib/db";
@@ -11,7 +9,6 @@ import { sendVerification } from "@/lib/verify";
 import { checkPassword, currentUser, endSession, hashPassword, startSession } from "@/lib/auth";
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
-const dir = path.join(process.cwd(), "uploads");
 
 async function needUser() {
   return (await currentUser()) ?? redirect("/login");
@@ -56,7 +53,6 @@ export async function createPost(f: FormData) {
   const file = f.get("image"), cat = text(f, "category");
   if (!(file instanceof File) || !file.size || file.size > 4_000_000 || !CATS.includes(cat)) redirect("/upload?error=1");
   const name = `${randomBytes(16).toString("hex")}.jpg`;
-  await mkdir(dir, { recursive: true });
   let ok = true;
   try {
     // บันทึกใหม่เป็น JPG: ตรวจว่าเป็นรูปจริง ย่อขนาด และตัดข้อมูล GPS ออก

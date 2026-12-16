@@ -1,14 +1,11 @@
 "use server";
 import { randomBytes } from "node:crypto";
-import { mkdir, unlink } from "node:fs/promises";
-import path from "node:path";
 import { redirect } from "next/navigation";
 import sharp from "sharp";
 import { deleteImage, saveImage } from "@/lib/storage";
 import { currentUser } from "@/lib/auth";
 import { rows, run } from "@/lib/db";
 
-const dir = path.join(process.cwd(), "uploads");
 
 export async function changeAvatar(f: FormData) {
   const user = await currentUser();
@@ -17,7 +14,6 @@ export async function changeAvatar(f: FormData) {
   const back = `/u/${user.username}`;
   if (!(file instanceof File) || !file.size || file.size > 4_000_000) redirect(`${back}?error=avatar`);
   const name = `${randomBytes(16).toString("hex")}.jpg`;
-  await mkdir(dir, { recursive: true });
   try {
     await sharp(Buffer.from(await file.arrayBuffer()), { limitInputPixels: 25_000_000 })
       .rotate().resize(320, 320, { fit: "cover" }).jpeg({ quality: 85 }).toBuffer().then((b) => saveImage(name, b));
