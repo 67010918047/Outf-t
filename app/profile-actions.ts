@@ -37,6 +37,6 @@ export async function toggleFollow(f: FormData) {
   const [t] = await rows("SELECT username FROM users WHERE id = ?", [target]);
   if (!t || target === user.id) redirect("/");
   const r = await run("DELETE FROM follows WHERE follower_id = ? AND following_id = ?", [user.id, target]);
-  if (!r.affectedRows) await run("INSERT IGNORE INTO follows VALUES (?, ?)", [user.id, target]);
+  if (!r.affectedRows) await run("INSERT IGNORE INTO follows (follower_id, following_id) VALUES (?, ?)", [user.id, target]);
   redirect(`/u/${t.username}`);
 }
