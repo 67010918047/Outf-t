@@ -2,7 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { currentUser } from "@/lib/auth";
 import { rows } from "@/lib/db";
+import ConfirmButton from "@/components/ConfirmButton";
+import { isAdmin } from "@/lib/reports";
 import { deletePost, toggleLike } from "../../actions";
+import { adminDeletePost } from "../../report-actions";
 import { addComment, deleteComment } from "../../comment-actions";
 import { toggleSave } from "../../save-actions";
 import "../post.css";
@@ -17,6 +20,7 @@ export default async function Post({ params }: { params: Promise<{ id: string }>
      FROM posts p JOIN users u ON u.id = p.user_id WHERE p.id = ?`, [id]);
   if (!p) notFound();
   const user = await currentUser();
+  const admin = user ? await isAdmin(user.id) : false;
   const liked = user ? (await rows("SELECT 1 FROM likes WHERE user_id = ? AND post_id = ?", [user.id, id])).length > 0 : false;
   const saved = user ? (await rows("SELECT 1 FROM saves WHERE user_id = ? AND post_id = ?", [user.id, id])).length > 0 : false;
   const comments = await rows(
@@ -43,6 +47,12 @@ export default async function Post({ params }: { params: Promise<{ id: string }>
           {user?.id === p.user_id && (
             <form action={deletePost}><input type="hidden" name="id" value={id} /><button className="ghost">ลบโพสต์</button></form>
           )}
+          {admin && user?.id !== p.user_id && (
+            <form action={adminDeletePost}>
+              <input type="hidden" name="id" value={id} />
+              <ConfirmButton className="ghost" message="ลบโพสต์นี้ถาวรในฐานะแอดมิน?">ลบโพสต์ (แอดมิน)</ConfirmButton>
+            </form>
+          )}
           {user?.id !== p.user_id && <Link className="report-link" href={`/report/${id}`}>รายงาน</Link>}
         </div>
         <h3 id="comments">ความคิดเห็น ({comments.length})</h3>
@@ -55,7 +65,7 @@ export default async function Post({ params }: { params: Promise<{ id: string }>
                 <Link href={`/u/${c.username}`}><b>{c.username}</b></Link> {c.body}
                 <small>{new Date(c.created_at).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" })}</small>
               </p>
-              {user && (user.id === c.user_id || user.id === p.user_id) && (
+              {user && (user.id === c.user_id || user.id === p.user_id || admin) && (
                 <form action={deleteComment}><input type="hidden" name="cid" value={c.id} /><button className="ghost">ลบ</button></form>
               )}
             </div>

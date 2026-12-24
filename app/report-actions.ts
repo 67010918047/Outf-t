@@ -37,6 +37,18 @@ export async function removeReportedPost(f: FormData) {
   redirect("/admin/reports");
 }
 
+// แอดมินลบโพสต์ใดก็ได้จากหน้าโพสต์
+export async function adminDeletePost(f: FormData) {
+  await needAdmin();
+  const id = Number(f.get("id")) || 0;
+  const [p] = await rows("SELECT image FROM posts WHERE id = ?", [id]);
+  if (p) {
+    await run("DELETE FROM posts WHERE id = ?", [id]);
+    await deleteImage(p.image);
+  }
+  redirect("/");
+}
+
 export async function dismissReports(f: FormData) {
   await needAdmin();
   await run("UPDATE reports SET status = 'dismissed' WHERE post_id = ?", [Number(f.get("id")) || 0]);
