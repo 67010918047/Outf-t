@@ -1,10 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AvatarForm from "@/components/AvatarForm";
-import BioEditor from "@/components/BioEditor";
 import { currentUser } from "@/lib/auth";
 import { rows } from "@/lib/db";
-import { updateBio } from "../../bio-actions";
 import { changeAvatar, toggleFollow } from "../../profile-actions";
 import "../profile.css";
 
@@ -39,7 +37,7 @@ export default async function UserPage({ params, searchParams }: {
             <span><b>{u.followers}</b>ผู้ติดตาม</span>
             <span><b>{u.following}</b>กำลังติดตาม</span>
           </div>
-          {own ? <BioEditor bio={u.bio ?? ""} action={updateBio} /> : u.bio && <p className="bio">{u.bio}</p>}
+          {u.bio && <p className="bio">{u.bio}</p>}
           {error && <p className="error">ใช้รูป JPG หรือ PNG ไม่เกิน 5MB</p>}
           {!own && (
             <div className="pf-actions">
